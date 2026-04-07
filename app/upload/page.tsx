@@ -13,29 +13,50 @@ export default function Upload() {
   const dropRef = useRef<HTMLDivElement>(null)
 
   const runOCR = async (file: File) => {
+    // 🛡️ Guard: Skip entirely during SSR/build
+    if (typeof window === "undefined") return
+
     setStatus("processing")
     try {
-      const Tesseract = (await import("tesseract.js")).default
+      // ✅ Correct dynamic import for tesseract.js
+      const { createWorker } = await import("tesseract.js")
+      const worker = await createWorker("eng")
+      
       let imageUrl = ""
 
       if (file.type === "application/pdf") {
         const pdfjsLib = await import("pdfjs-dist")
-        pdfjsLib.GlobalWorkerOptions.workerSrc = `//cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js`
+        // ✅ Use HTTPS + .mjs worker for module compatibility
+        const PDFJS_VERSION = "3.11.174"
+        pdfjsLib.GlobalWorkerOptions.workerSrc = `https://cdnjs.cloudflare.com/ajax/libs/pdf.js/${PDFJS_VERSION}/pdf.worker.min.mjs`
+        
         const arrayBuffer = await file.arrayBuffer()
-        const pdf = await pdfjsLib.getDocument({ data: arrayBuffer }).promise
+        
+        // ✅ FIX #1: Use `data` + `Uint8Array` (not `arrayBuffer`)
+        const pdf = await pdfjsLib.getDocument({ 
+          data: new Uint8Array(arrayBuffer) 
+        }).promise
+        
         const page = await pdf.getPage(1)
         const viewport = page.getViewport({ scale: 2 })
         const canvas = document.createElement("canvas")
         canvas.width = viewport.width
         canvas.height = viewport.height
-        await page.render({ canvasContext: canvas.getContext("2d")!, viewport }).promise
+        
+        // ✅ FIX #2: Add `as any` to bypass strict pdfjs-dist types
+        await page.render({
+          canvasContext: canvas.getContext("2d") as CanvasRenderingContext2D,
+          viewport
+        } as any).promise
+        
         imageUrl = canvas.toDataURL()
       } else {
         imageUrl = URL.createObjectURL(file)
       }
 
-      const result = await Tesseract.recognize(imageUrl, "eng")
-      const text = result.data.text
+      // ✅ Correct worker usage + cleanup
+      const { data: { text } } = await worker.recognize(imageUrl)
+      await worker.terminate()
 
       // Extract values using regex patterns for Indian CBC reports
       const patterns: Record<string, RegExp> = {
@@ -60,7 +81,8 @@ export default function Upload() {
 
       setValues(extracted)
       setStatus("review")
-    } catch {
+    } catch (error) {
+      console.error("OCR processing failed:", error)
       setStatus("review")
     }
   }
