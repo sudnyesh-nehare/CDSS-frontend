@@ -41,18 +41,17 @@ export default function Processing() {
       totalDelay += step.duration + 0.5
     })
 
-    tl.call(async () => {
-      try {
-        const result = await apiPromise
-        sessionStorage.setItem("cdss_result", JSON.stringify(result))
-        gsap.to(ref.current, {
-          opacity: 0, duration: 0.5,
-          onComplete: () => router.push("/results")
-        })
-      } catch {
-        router.push("/")
-      }
-    }, [], totalDelay)
+    tl.call(() => {
+  void (async () => {
+    try {
+      const result = await apiPromise
+      sessionStorage.setItem("cdss_result", JSON.stringify(result))
+      // ... rest of your async logic
+    } catch (error) {
+      // ... error handling
+    }
+  })()
+})
 
   }, [router])
 

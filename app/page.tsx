@@ -1,7 +1,7 @@
 "use client"
 import { useState, useEffect, useRef } from "react"
-import { motion, AnimatePresence } from "framer-motion"
 import { analyzeReport } from "@/lib/api"
+import { motion, AnimatePresence } from "framer-motion" // 👈 ADDED
 
 const FIELDS = [
   { key: "hb",           label: "Hemoglobin",  unit: "g/dL" },
@@ -33,21 +33,22 @@ const ORGANS = [
 
 type Screen = "landing" | "form" | "loading" | "result"
 
+// 👇 Added `as const` to fix TS literal widening for `ease`
 const fade = {
   initial: { opacity: 0, y: 24 },
   animate: { opacity: 1, y: 0 },
   exit:    { opacity: 0, y: -16 },
-  transition: { duration: 0.5, ease: "easeInOut" }
-}
+  transition: { duration: 0.5, ease: "easeInOut" as const }
+} as const
 
 const stagger = {
   animate: { transition: { staggerChildren: 0.07 } }
-}
+} as const
 
 const item = {
   initial: { opacity: 0, y: 16 },
-  animate: { opacity: 1, y: 0, transition: { duration: 0.4, ease: [0.22, 1, 0.36, 1] } }
-}
+  animate: { opacity: 1, y: 0, transition: { duration: 0.4, ease: [0.22, 1, 0.36, 1] as const } }
+} as const
 
 export default function Home() {
   const [screen, setScreen] = useState<Screen>("landing")
