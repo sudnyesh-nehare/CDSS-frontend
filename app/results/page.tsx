@@ -60,7 +60,7 @@ export default function Results() {
       {/* Patient */}
       <div className="result-section mb-12 pb-12 border-b border-gray-900">
         <p className="text-xs text-gray-600 tracking-widest uppercase mb-4">Patient Profile</p>
-        <p className="text-2xl font-bold">{profile.age} yrs &nbsp;·&nbsp; {profile.gender.toUpperCase()}</p>
+        <p className="text-2xl font-bold font-serif">{profile.age} yrs &nbsp;·&nbsp; {profile.gender.toUpperCase()}</p>
       </div>
 
       {/* Layer 1 */}
@@ -68,22 +68,22 @@ export default function Results() {
         <p className="text-xs text-gray-600 tracking-widest uppercase mb-6">Layer 1 — Infection Analysis</p>
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-6">
           <div>
-            <p className="text-xs text-gray-600 mb-1">Detected</p>
-            <p className={`text-xl font-bold ${l1.infection_detected ? "text-[#00FF94]" : "text-white"}`}>
+            <p className="text-[0.9rem] text-gray-600 mb-1">Detected</p>
+            <p className={`text-[2.2rem] font-bold ${l1.infection_detected ? "text-[#00FF94]" : "text-white"}`}>
               {l1.infection_detected ? "YES" : "NO"}
             </p>
           </div>
           <div>
-            <p className="text-xs text-gray-600 mb-1">Type</p>
-            <p className="text-sm font-semibold">{l1.infection_type || "—"}</p>
+            <p className="text-[0.9rem] text-gray-600 mb-1">Type</p>
+            <p className="text-base font-semibold">{l1.infection_type || "—"}</p>
           </div>
           <div>
-            <p className="text-xs text-gray-600 mb-1">Risk Level</p>
-            <p className="text-sm font-semibold">{l1.risk_level}</p>
+            <p className="text-[0.9rem] text-gray-600 mb-1">Risk Level</p>
+            <p className="text-base font-semibold">{l1.risk_level}</p>
           </div>
           <div>
-            <p className="text-xs text-gray-600 mb-1">Confidence</p>
-            <p className="text-sm font-semibold">{l1.model_confidence}</p>
+            <p className="text-[0.9rem] text-gray-600 mb-1">Confidence</p>
+            <p className="text-base font-semibold">{l1.model_confidence}</p>
           </div>
         </div>
       </div>
@@ -93,18 +93,18 @@ export default function Results() {
         <p className="text-xs text-gray-600 tracking-widest uppercase mb-6">Layer 2 — Anemia Analysis</p>
         <div className="grid grid-cols-2 sm:grid-cols-3 gap-6">
           <div>
-            <p className="text-xs text-gray-600 mb-1">Detected</p>
-            <p className={`text-xl font-bold ${l2.anemia_detected ? "text-[#00FF94]" : "text-white"}`}>
+            <p className="text-[0.9rem] text-gray-600 mb-1">Detected</p>
+            <p className={`text-[2.2rem] font-bold ${l2.anemia_detected ? "text-[#00FF94]" : "text-white"}`}>
               {l2.anemia_detected ? "YES" : "NO"}
             </p>
           </div>
           <div>
-            <p className="text-xs text-gray-600 mb-1">Type</p>
-            <p className="text-sm font-semibold">{l2.anemia_type}</p>
+            <p className="text-[0.9rem] text-gray-600 mb-1">Type</p>
+            <p className="text-base font-semibold">{l2.anemia_type}</p>
           </div>
           <div>
-            <p className="text-xs text-gray-600 mb-1">Confidence</p>
-            <p className="text-sm font-semibold">{l2.model_confidence}</p>
+            <p className="text-[0.9rem] text-gray-600 mb-1">Confidence</p>
+            <p className="text-base font-semibold">{l2.model_confidence}</p>
           </div>
         </div>
       </div>
@@ -115,14 +115,14 @@ export default function Results() {
           Layer 3 — Organ Stress &nbsp;
           <span className="text-[#00FF94]">{l3.alert_count} alert{l3.alert_count !== 1 ? "s" : ""}</span>
         </p>
-        <div className="grid grid-cols-3 sm:grid-cols-4 gap-3">
+        <div className="grid grid-cols-3 sm:grid-cols-4 gap-4">
           {ORGANS.map(organ => {
             const active = l3[organ]
             return (
-              <div key={organ} className={`organ-tile p-3 border text-center transition-all ${
+              <div key={organ} className={`organ-tile p-5 border text-center transition-all ${
                 active ? "border-[#00FF94] text-[#00FF94]" : "border-gray-900 text-gray-600"
               }`}>
-                <p className="text-xs font-semibold tracking-wide">{ORGAN_LABELS[organ]}</p>
+                <p className="text-[0.75rem] font-semibold tracking-wide">{ORGAN_LABELS[organ]}</p>
               </div>
             )
           })}
@@ -138,10 +138,10 @@ export default function Results() {
             { label: "Meal Plan", data: rx.meal_plan },
             { label: "Environment", data: rx.environment_plan },
           ].map(card => (
-            <div key={card.label} className="border border-gray-900 p-5">
+            <div key={card.label} className="border border-gray-900 p-5 bg-white/10">
               <p className="text-xs text-gray-600 tracking-widest uppercase mb-4">{card.label}</p>
-              <p className="text-sm font-semibold leading-relaxed mb-3">{card.data.english}</p>
-              <p className="text-xs text-gray-500 leading-relaxed">{card.data.hindi}</p>
+              <p className="text-[0.95rem] font-semibold leading-relaxed mb-3">{card.data.english}</p>
+              <p className="text-[0.82rem] text-gray-400 leading-relaxed">{card.data.hindi}</p>
             </div>
           ))}
         </div>
@@ -154,7 +154,7 @@ export default function Results() {
           <div className="space-y-4">
             {rx.warnings.map((w: any, i: number) => (
               <div key={i} className="border-l-2 border-[#00FF94] pl-4">
-                <p className="text-sm font-semibold mb-1">{w.english}</p>
+                <p className="text-[0.92rem] font-bold mb-1">{w.english}</p>
                 <p className="text-xs text-gray-500">{w.hindi}</p>
               </div>
             ))}
@@ -178,9 +178,9 @@ export default function Results() {
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             {nutr.foods.map((food: any, i: number) => (
               <div key={i} className="border border-gray-900 p-4">
-                <p className="text-sm font-bold mb-3">{food.food}</p>
+                <p className="text-[0.95rem] font-bold mb-3">{food.food}</p>
                 {food.nutrients && Object.entries(food.nutrients).map(([k, v]) => (
-                  <div key={k} className="flex justify-between text-xs mb-1">
+                  <div key={k} className="flex justify-between text-[0.72rem] mb-1">
                     <span className="text-gray-600">{k}</span>
                     <span className="text-white">{v as string}</span>
                   </div>
